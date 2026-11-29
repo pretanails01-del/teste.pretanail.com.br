@@ -144,9 +144,35 @@ h1 span { color: var(--primary); }
 .faq-conteudo h3{font-size:9px;letter-spacing:1px;color:rgba(255,255,255,0.2);margin:14px 0 4px 4px;text-transform:uppercase}
 [data-theme="light"] .faq-conteudo h3{color:#888}
 #google_translate_element{display:none!important}.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame{display:none!important}body{top:0!important}html{top:0!important}.skiptranslate{display:none!important}.goog-te-gadget-icon,.goog-logo-link,.goog-te-gadget span{display:none!important}#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}.goog-text-highlight{background:transparent!important;box-shadow:none!important;border:none!important}.VIpgJd-ZVi9od-aZ2wEe-OiiCO,.VIpgJd-ZVi9od-aZ2wEe{display:none!important}.translated-ltr body,.translated-rtl body{top:0!important}
+/* ===== SÓ ADIÇÃO - RODAPÉ DE NATAL EM CIMA - NÃO MEXER NO RESTO ===== */
+.natal-top-bar{position:relative;z-index:10001;width:100%;overflow:hidden;background:linear-gradient(90deg,#0a0a0a 0%,#3d0a1e 20%,#C13584 45%,#ff2e63 55%,#C13584 70%,#3d0a1e 85%,#0a0a0a 100%);background-size:200% 100%;animation:natal-gradient 6s linear infinite;border-bottom:1px solid rgba(255,255,255,.25);box-shadow:0 8px 30px rgba(193,53,132,.45);display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 12px;text-align:center;flex-wrap:wrap}
+@keyframes natal-gradient{0%{background-position:0% 0}100%{background-position:200% 0}}
+.natal-top-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 50%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 30% 20%,rgba(255,255,255,.3) 0 1.5px,transparent 3px),radial-gradient(circle at 55% 80%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 75% 30%,rgba(255,255,255,.3) 0 1.5px,transparent 3px),radial-gradient(circle at 90% 70%,rgba(255,255,255,.35) 0 2px,transparent 3px);pointer-events:none;animation:natal-neve 3s ease-in-out infinite alternate}
+@keyframes natal-neve{from{opacity:.5;transform:translateY(-2px)}to{opacity:1;transform:translateY(2px)}}
+.natal-top-bar .natal-emoji{font-size:18px;filter:drop-shadow(0 0 8px rgba(255,255,255,.8));animation:natal-balanço 2s ease-in-out infinite}
+.natal-top-bar .natal-emoji:last-child{animation-delay:.5s}
+@keyframes natal-balanço{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
+.natal-top-bar .natal-texto{font-family:'Playfair Display',serif;font-weight:900;font-size:15px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;text-shadow:0 0 18px rgba(255,255,255,.7),0 2px 10px rgba(0,0,0,.6);line-height:1.2}
+.natal-top-bar .natal-texto b{color:#ffe98a;text-shadow:0 0 15px #ffdf00,0 0 25px #ff2e63}
+.natal-top-bar .natal-sub{width:100%;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.9);text-transform:uppercase}
+.natal-top-bar .natal-cta{background:#fff;color:#C13584;text-decoration:none;font-weight:900;font-size:11px;letter-spacing:.5px;padding:7px 16px;border-radius:50px;box-shadow:0 4px 15px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:6px;transition:.25s;position:relative;overflow:hidden}
+.natal-top-bar .natal-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 22px rgba(0,0,0,.45);background:#ffe98a;color:#a02c6e}
+.natal-top-bar .natal-cta::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:glitter 2.2s infinite}
+@media(max-width:600px){.natal-top-bar{padding:10px 8px;gap:6px}.natal-top-bar .natal-texto{font-size:13px;letter-spacing:1px}.natal-top-bar .natal-sub{font-size:9px}.natal-top-bar .natal-cta{font-size:10.5px;padding:6px 13px}}
+[data-theme="light"] .natal-top-bar{background:linear-gradient(90deg,#FFFAFC 0%,#ffd6e7 20%,#C13584 45%,#ff2e63 55%,#C13584 70%,#ffd6e7 85%,#FFFAFC 100%);background-size:200% 100%;animation:natal-gradient 6s linear infinite}
 </style>
 </head>
 <body>
+<!-- RODAPÉ DE NATAL EM CIMA - ÚNICA ADIÇÃO NO BODY -->
+<div class="natal-top-bar">
+<span class="natal-emoji">🎄</span>
+<span class="natal-emoji">✨</span>
+<span class="natal-texto">🎅 AGENDA DE NATAL <b>ABERTA</b> 🎅</span>
+<span class="natal-emoji">✨</span>
+<span class="natal-emoji">💅</span>
+<span class="natal-sub">Garanta sua unha perfeita pro Natal • Vagas limitadas • Jardim Peri</span>
+<a href="agendamento.html" class="natal-cta">QUERO MINHA VAGA DE NATAL <i class="fas fa-arrow-right"></i></a>
+</div>
 <button class="theme-btn" id="themeBtn" aria-label="Alternar tema"><i class="fas fa-sun" id="themeIcon"></i></button>
 <button class="preta-translate" id="pretaTranslateBtn" aria-label="Traduzir"><i class="fas fa-globe"></i></button>
 <div class="preta-translate-menu" id="pretaTranslateMenu">
