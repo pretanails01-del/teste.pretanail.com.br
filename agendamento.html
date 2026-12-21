@@ -182,6 +182,105 @@ menu.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>applyL
 const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.body.appendChild(s);
 })();
 </script>
+
+  <!-- TRAVAR HORÁRIOS ESPECÍFICOS -->
+<style>
+.painel-horarios{margin-top:18px;border-top:1px solid var(--border);padding-top:16px}
+.painel-horarios h4{font-family:'Playfair Display',serif;color:var(--primary);font-size:19px;margin-bottom:6px}
+.painel-horarios select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;margin-bottom:12px;font-family:'Inter',sans-serif}
+</style>
+<script>
+(function(){
+  let horariosTravados = [];
+  try { horariosTravados = JSON.parse(localStorage.getItem('preta-horarios-travados') || '[]'); } catch(e){ horariosTravados = []; }
+
+  const painel = document.querySelector('.painel');
+  const btnFechar = document.getElementById('painelFechar');
+  const bloco = document.createElement('div');
+  bloco.className = 'painel-horarios';
+  bloco.innerHTML = '<h4>Travar horário específico</h4>' +
+    '<p>Escolhe o dia e toca no horário. Ele aparece como ocupado pra cliente, o resto do dia continua livre.</p>' +
+    '<select id="painelDiaHorario"></select><div id="painelListaHorarios"></div>';
+  painel.insertBefore(bloco, btnFechar);
+
+  const selectDia = document.getElementById('painelDiaHorario');
+  const listaHorarios = document.getElementById('painelListaHorarios');
+
+  function preencherDias(){
+    const valorAtual = selectDia.value;
+    selectDia.innerHTML = '';
+    diasRestantesDoMes().forEach(function(data){
+      const dataFmt = data.toLocaleDateString('pt-BR');
+      const op = document.createElement('option');
+      op.value = NOMES_DIAS[data.getDay()] + ' - ' + dataFmt;
+      op.textContent = NOMES_DIAS[data.getDay()] + ' - ' + dataFmt;
+      selectDia.appendChild(op);
+    });
+    if (valorAtual) selectDia.value = valorAtual;
+  }
+
+  function aplicarHorariosTravados(){
+    document.querySelectorAll('.horario').forEach(function(h){
+      const chave = h.dataset.dia + '|' + h.dataset.hora;
+      if (horariosTravados.includes(chave)) {
+        h.classList.add('ocupado');
+        h.classList.remove('selecionado');
+      }
+    });
+  }
+
+  function salvarHorariosTravados(){
+    localStorage.setItem('preta-horarios-travados', JSON.stringify(horariosTravados));
+    fetch(WEB_APP_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'bloquearHorarios', senha: SENHA_PAINEL, bloqueiosHorarios: horariosTravados })
+    }).catch(function(){});
+    gerarMes();
+    montarListaHorarios();
+  }
+
+  function montarListaHorarios(){
+    preencherDias();
+    listaHorarios.innerHTML = '';
+    HORARIOS.forEach(function(hora){
+      const chave = selectDia.value + '|' + hora;
+      const travado = horariosTravados.includes(chave);
+      const linha = document.createElement('div');
+      linha.className = 'painel-dia';
+      linha.innerHTML = '<div>' + hora + '</div>';
+      const btn = document.createElement('button');
+      btn.textContent = travado ? 'Travado' : 'Travar';
+      if (travado) btn.className = 'travado';
+      btn.addEventListener('click', function(){
+        if (horariosTravados.includes(chave)) {
+          horariosTravados = horariosTravados.filter(function(x){ return x !== chave; });
+        } else {
+          horariosTravados.push(chave);
+        }
+        salvarHorariosTravados();
+      });
+      linha.appendChild(btn);
+      listaHorarios.appendChild(linha);
+    });
+  }
+
+  selectDia.addEventListener('change', montarListaHorarios);
+
+  const gerarMesOriginal = gerarMes;
+  gerarMes = function(){
+    gerarMesOriginal();
+    aplicarHorariosTravados();
+  };
+
+  const fundo = document.getElementById('painelFundo');
+  new MutationObserver(function(){
+    if (fundo.classList.contains('show')) montarListaHorarios();
+  }).observe(fundo, { attributes: true, attributeFilter: ['class'] });
+
+  aplicarHorariosTravados();
+})();
+</script>
 <!-- ==================== BLOQUEIO V12.3 - MODO CLIENTE INVISÍVEL ==================== -->
 <script>
 (function() {
