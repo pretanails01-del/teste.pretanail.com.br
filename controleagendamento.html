@@ -12,8 +12,7 @@
 :root{--primary:#FF2D92;--dark:#D6006E;--card:#121212;--border:rgba(255,45,146,.3);--muted:#aaa}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:radial-gradient(900px 500px at 50% -100px,rgba(255,45,146,.2),transparent 60%),#080808;color:#fff;min-height:100vh;padding:44px 18px 70px}
-.wrap{max-width:900px;margin:0 auto}
-.header{text-align:center;margin-bottom:28px}
+.wrap{max-width:900px;margin:0 auto}.header{text-align:center;margin-bottom:28px}
 .logo{width:110px;height:110px;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 35px rgba(255,45,146,.5);object-fit:cover;margin-bottom:16px}
 h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,44px);color:var(--primary);font-weight:900}h1 span{color:#fff;font-weight:400}
 .slogan{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-top:6px;text-transform:uppercase}
@@ -34,10 +33,9 @@ h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;f
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .filtros button{padding:10px 18px;border-radius:50px;border:1px solid rgba(255,45,146,.4);background:#161616;color:#ccc;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif}
 .filtros button.ativo{background:var(--primary);color:#fff;border-color:transparent}
-.grupo-titulo{font-family:'Playfair Display',serif;color:var(--primary);font-size:20px;margin:24px 0 12px;text-transform:capitalize}
+.grupo-titulo{font-family:'Playfair Display',serif;color:var(--primary);font-size:20px;margin:24px 0 12px}
 .cliente{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;margin-bottom:10px}
-.cliente .nome{font-weight:900;font-size:16px}
-.cliente small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.cliente .nome{font-weight:900;font-size:16px}.cliente small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
 .hora-tag{background:rgba(255,45,146,.14);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;font-weight:900;font-size:12px;padding:8px 12px;border-radius:50px;white-space:nowrap;text-align:center}
 .zap{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(135deg,#FF2D92,#C13584);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none}
 .vazio{text-align:center;color:var(--muted);font-weight:700;padding:36px 16px;background:var(--card);border:1px dashed var(--border);border-radius:18px;line-height:1.7}
@@ -48,31 +46,24 @@ h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;f
 .btn-semana{width:100%;margin:16px 0 10px;padding:13px;border-radius:50px;border:1px dashed var(--primary);background:rgba(255,45,146,.07);color:#FF7AB8;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
 select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;margin-bottom:14px}
 .oculto{display:none!important}
-@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:26px}.abas button{font-size:12px}}
+@media(max-width:640px){.stats{gap:8px}.stat b{font-size:26px}.abas button{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="header">
 <img src="https://dl.dropboxusercontent.com/scl/fi/2adgfyuqpswr3czjicxcn/1783884486775_image_1783884486051.jpg?rlkey=96of3dejqt5w0b9m68tvo39mb&dl=1" class="logo" alt="Preta Nails">
-<h1>PRETA<span>NAILS</span></h1>
-<div class="slogan">Beleza • Confiança • Poder</div>
+<h1>PRETA<span>NAILS</span></h1><div class="slogan">Beleza • Confiança • Poder</div>
 </div>
-
-<div id="telaLogin">
-<div class="login-box">
-<h2>Acesso Restrito</h2>
-<p class="sub">Painel da Dona • Gestão de Agendamentos</p>
+<div id="telaLogin"><div class="login-box">
+<h2>Acesso Restrito</h2><p class="sub">Painel da Dona • Gestão de Agendamentos</p>
 <div class="erro" id="erro">Senha incorreta. Tenta de novo.</div>
-<input type="password" id="senha" placeholder="Digite sua senha" autocomplete="current-password">
+<input type="password" id="senha" placeholder="Digite sua senha" autocomplete="off">
 <button class="btn" id="btnEntrar"><i class="fas fa-lock-open"></i> Entrar no painel</button>
 <a href="agendamento.html" class="btn btn-sec"><i class="fas fa-arrow-left"></i> Voltar ao agendamento</a>
-</div>
-</div>
-
+</div></div>
 <div id="telaPainel" class="oculto">
-<h2>Central de Agendamentos</h2>
-<p class="sub" id="atualizadoEm">Carregando clientes...</p>
+<h2>Central de Agendamentos</h2><p class="sub" id="atualizadoEm">Carregando clientes...</p>
 <div class="stats">
 <div class="stat"><b id="statHoje">-</b><span>Hoje</span></div>
 <div class="stat"><b id="statAmanha">-</b><span>Amanhã</span></div>
@@ -83,7 +74,6 @@ select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,1
 <button id="abaDias">Travar dias</button>
 <button id="abaHorarios">Travar horários</button>
 </div>
-
 <div id="blocoClientes">
 <input class="busca" id="busca" type="text" placeholder="Buscar pelo nome da cliente...">
 <div class="filtros">
@@ -93,20 +83,17 @@ select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,1
 </div>
 <div id="listaClientes"><div class="vazio">Carregando...</div></div>
 </div>
-
 <div id="blocoDias" class="oculto"><div id="painelLista"></div></div>
 <div id="blocoHorarios" class="oculto">
 <select id="painelDiaHorario"></select>
 <div id="painelListaHorarios"></div>
 </div>
-
 <a href="https://docs.google.com/spreadsheets/d/16eYPJ4z-MR-iAiVmxCXWPsYQamuSbMeN5Jv3A2MUzAA/edit?usp=drivesdk" target="_blank" class="btn"><i class="fas fa-table"></i> Abrir planilha oficial</a>
 <button class="btn btn-sec" id="btnAtualizar"><i class="fas fa-rotate"></i> Atualizar clientes</button>
 <a href="agendamento.html" class="btn btn-sec"><i class="fas fa-arrow-left"></i> Voltar ao agendamento</a>
 <button class="btn btn-sec" id="btnSair"><i class="fas fa-right-from-bracket"></i> Sair do painel</button>
 </div>
 </div>
-
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbypcwLeYIo3_sCEQXgx0HSv0DlebZScvZkB0fiEYqo7AVGTpYg4_RM4Z2_okra_Ew/exec";
 const SENHA_PAINEL="72591324Beh@";
@@ -115,7 +102,6 @@ const NOMES_DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábad
 let agendamentos=[],diasTravados=[],horariosTravados=[],filtroAtual='todos';
 try{diasTravados=JSON.parse(localStorage.getItem('preta-dias-travados')||'[]')}catch(e){}
 try{horariosTravados=JSON.parse(localStorage.getItem('preta-horarios-travados')||'[]')}catch(e){}
-
 function limpar(t){return String(t||'').trim().replace(/\s+/g,' ')}
 function chaveData(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
 function proximosDias(){const a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate()),dias=[];for(let i=0;i<60;i++)dias.push(new Date(h.getFullYear(),h.getMonth(),h.getDate()+i));return dias}
@@ -124,10 +110,9 @@ function nomeCliente(o){return limpar(o.nome||o.cliente||o.name||o.nomeCliente||
 function telefoneCliente(o){return String(o.telefone||o.whatsapp||o.celular||o.phone||'').replace(/\D/g,'')}
 function servicoCliente(o){return limpar(o.servico||o.procedimento||o.tipo||'')}
 function escapar(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-
 function entrar(){
   if(document.getElementById('senha').value===SENHA_PAINEL){
-    sessionStorage.setItem('preta-adm','ok');
+    document.getElementById('senha').value='';
     mostrarPainel();
   }else{
     document.getElementById('erro').style.display='block';
@@ -138,12 +123,19 @@ function mostrarPainel(){
   document.getElementById('telaPainel').classList.remove('oculto');
   carregar();
 }
+function pedirSenha(){
+  document.getElementById('senha').value='';
+  document.getElementById('erro').style.display='none';
+  document.getElementById('telaPainel').classList.add('oculto');
+  document.getElementById('telaLogin').classList.remove('oculto');
+}
 document.getElementById('btnEntrar').onclick=entrar;
 document.getElementById('senha').addEventListener('keydown',function(e){if(e.key==='Enter')entrar()});
-document.getElementById('btnSair').onclick=function(){sessionStorage.removeItem('preta-adm');location.reload()};
+document.getElementById('btnSair').onclick=pedirSenha;
 document.getElementById('btnAtualizar').onclick=carregar;
-if(sessionStorage.getItem('preta-adm')==='ok')mostrarPainel();
-
+sessionStorage.removeItem('preta-adm');
+pedirSenha();
+window.addEventListener('pageshow',function(e){if(e.persisted)pedirSenha()});
 async function carregar(){
   document.getElementById('listaClientes').innerHTML='<div class="vazio">Carregando clientes...</div>';
   try{
@@ -164,8 +156,8 @@ async function carregar(){
     document.getElementById('listaClientes').innerHTML='<div class="vazio">Erro ao carregar.<br>Confere a internet e toca em Atualizar.</div>';
   }
 }
-function contarNoDia(deslocamento){
-  const alvo=new Date();alvo.setDate(alvo.getDate()+deslocamento);
+function contarNoDia(n){
+  const alvo=new Date();alvo.setDate(alvo.getDate()+n);
   const chave=chaveData(alvo);
   return agendamentos.filter(function(o){return String(o.dia).indexOf(chave)!==-1}).length;
 }
@@ -179,7 +171,7 @@ function montarClientes(){
   const busca=limpar(document.getElementById('busca').value).toLowerCase();
   const hoje=new Date();hoje.setHours(0,0,0,0);
   const amanha=new Date(hoje);amanha.setDate(amanha.getDate()+1);
-  let lista=agendamentos.filter(function(o){
+  const lista=agendamentos.filter(function(o){
     const d=dataDoAgendamento(o);
     if(!d||d<hoje)return false;
     if(filtroAtual==='hoje'&&d.getTime()!==hoje.getTime())return false;
@@ -212,7 +204,6 @@ document.querySelectorAll('[data-filtro]').forEach(function(b){
     b.classList.add('ativo');montarClientes();
   };
 });
-
 function enviarBloqueio(action,campo,lista){
   const body={};body.action=action;body.senha=SENHA_PAINEL;body[campo]=lista;
   fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(function(){});
@@ -250,7 +241,6 @@ function montarPainelHorarios(){
   });
 }
 document.getElementById('painelDiaHorario').addEventListener('change',montarPainelHorarios);
-
 const abas=[['abaClientes','blocoClientes'],['abaDias','blocoDias'],['abaHorarios','blocoHorarios']];
 abas.forEach(function(par){
   document.getElementById(par[0]).onclick=function(){
