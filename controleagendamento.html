@@ -34,12 +34,15 @@ h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;f
 .filtros button{padding:10px 18px;border-radius:50px;border:1px solid rgba(255,45,146,.4);background:#161616;color:#ccc;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif}
 .filtros button.ativo{background:var(--primary);color:#fff;border-color:transparent}
 .grupo-titulo{font-family:'Playfair Display',serif;color:var(--primary);font-size:20px;margin:24px 0 12px}
-.cliente{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;margin-bottom:10px}
-.cliente .nome{font-weight:900;font-size:16px}.cliente small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
-.hora-tag{background:rgba(255,45,146,.14);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;font-weight:900;font-size:12px;padding:8px 12px;border-radius:50px;white-space:nowrap;text-align:center}
-.acoes{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
-.zap{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(135deg,#FF2D92,#C13584);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none}
-.cancelar{border:1px solid rgba(255,45,92,.6);background:rgba(255,45,92,.12);color:#FF8FA8;font-weight:900;font-size:12px;padding:9px 14px;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.cliente{background:var(--card);border:1px solid rgba(255,255,255,.09);border-left:4px solid var(--primary);border-radius:18px;padding:18px;margin-bottom:12px}
+.cliente-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cliente .nome{font-weight:900;font-size:18px;line-height:1.25}
+.hora-tag{background:rgba(255,45,146,.14);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;font-weight:900;font-size:13px;padding:8px 13px;border-radius:50px;white-space:nowrap}
+.servico{color:#eee;font-weight:700;font-size:14px;line-height:1.55;margin-top:10px}
+.telefone{color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+.botoes{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.zap-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;font-weight:900;font-size:14px;padding:14px 18px;border-radius:50px;text-decoration:none;box-shadow:0 6px 20px rgba(255,45,146,.35)}
+.cancelar{border:1px solid rgba(255,255,255,.18);background:#1A1A1A;color:#bbb;font-weight:800;font-size:13px;padding:14px 18px;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
 .cancelar:disabled{opacity:.5;cursor:wait}
 .vazio{text-align:center;color:var(--muted);font-weight:700;padding:36px 16px;background:var(--card);border:1px dashed var(--border);border-radius:18px;line-height:1.7}
 .linha-dia{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;font-weight:700;background:var(--card)}
@@ -49,7 +52,7 @@ h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;f
 .btn-semana{width:100%;margin:16px 0 10px;padding:13px;border-radius:50px;border:1px dashed var(--primary);background:rgba(255,45,146,.07);color:#FF7AB8;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
 select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;margin-bottom:14px}
 .oculto{display:none!important}
-@media(max-width:640px){.stats{gap:8px}.stat b{font-size:26px}.abas button{font-size:12px}}
+@media(max-width:640px){.stats{gap:8px}.stat b{font-size:26px}.abas button{font-size:12px}.botoes{grid-template-columns:1fr}.cancelar{width:100%}}
 </style>
 </head>
 <body>
@@ -100,6 +103,7 @@ select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,1
 <script>
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxX7ltfZZlpP8nZ6YdmNuCWqKEg2_ROj_FxzV0lXuEACAM5QmuD6ct6x_CdhCB47ko/exec";
 const SENHA_PAINEL="72591324Beh@";
+const SITE="https://pretanail.com.br";
 const HORARIOS=["07:00 às 09:00","09:00 às 11:00","11:00 às 13:00","13:00 às 15:00","15:00 às 17:00"];
 const NOMES_DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 let agendamentos=[],diasTravados=[],horariosTravados=[],filtroAtual='todos';
@@ -110,9 +114,29 @@ function chaveData(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.ge
 function proximosDias(){const a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate()),dias=[];for(let i=0;i<60;i++)dias.push(new Date(h.getFullYear(),h.getMonth(),h.getDate()+i));return dias}
 function dataDoAgendamento(o){const m=String(o.dia||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);if(!m)return null;return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]))}
 function nomeCliente(o){return limpar(o.nome||o.cliente||o.name||o.nomeCliente||'')||'Cliente'}
+function nomeBonito(o){return nomeCliente(o).toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}
+function primeiroNome(o){return nomeBonito(o).split(' ')[0]}
 function telefoneCliente(o){return String(o.telefone||o.whatsapp||o.celular||o.phone||'').replace(/\D/g,'')}
+function telefoneBonito(o){const t=telefoneCliente(o).replace(/^55/,'');if(t.length===11)return '('+t.slice(0,2)+') '+t.slice(2,7)+'-'+t.slice(7);if(t.length===10)return '('+t.slice(0,2)+') '+t.slice(2,6)+'-'+t.slice(6);return t}
 function servicoCliente(o){return limpar(o.servico||o.procedimento||o.tipo||'')}
 function escapar(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function linkWhatsApp(o){
+  const tel=telefoneCliente(o);
+  const d=dataDoAgendamento(o);
+  const diaTexto=d?(NOMES_DIAS[d.getDay()].toLowerCase()+(d.getDay()>=1&&d.getDay()<=5?'-feira':'')+', '+chaveData(d)):o.dia;
+  const horaInicio=String(o.hora||'').match(/\d{2}:\d{2}/);
+  const servico=servicoCliente(o);
+  const msg=
+    'Oi, '+primeiroNome(o)+'! 💖 Tudo bem?\n\n'+
+    'Aqui é a *Sabrina Lemos*, da *Preta Nails* 💅✨\n'+
+    'Vi que seu agendamento foi confirmado no site para *'+diaTexto+'*, às *'+(horaInicio?horaInicio[0]:o.hora)+'*'+(servico?' — '+servico:'')+'.\n\n'+
+    'Agradecemos pelo carinho e pela confiança! 🥰\n'+
+    'Gostaríamos de confirmar sua presença: é só responder *SIM* aqui pra eu deixar tudo prontinho pra você, tá? 💗\n\n'+
+    'Se tiver qualquer imprevisto, me avisa por aqui mesmo. 🤍\n'+
+    'Te espero! ✨\n\n'+
+    SITE;
+  return 'https://wa.me/'+(tel.length<=11?'55':'')+tel+'?text='+encodeURIComponent(msg);
+}
 function entrar(){
   if(document.getElementById('senha').value===SENHA_PAINEL){
     document.getElementById('senha').value='';
@@ -162,7 +186,7 @@ async function carregar(){
 async function cancelarAgendamento(indice,btn){
   const a=agendamentos[indice];
   if(!a)return;
-  if(!confirm('Cancelar '+nomeCliente(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha e libera o horário.'))return;
+  if(!confirm('Cancelar '+nomeBonito(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha e libera o horário.'))return;
   btn.disabled=true;btn.textContent='Cancelando...';
   try{
     const r=await fetch(WEB_APP_URL,{
@@ -222,10 +246,12 @@ function montarClientes(){
     if(d.getTime()===amanha.getTime())titulo='Amanhã • '+titulo;
     if(titulo!==grupoAtual){grupoAtual=titulo;html+='<div class="grupo-titulo">'+titulo+'</div>'}
     const tel=telefoneCliente(o),servico=servicoCliente(o);
-    html+='<div class="cliente"><div><div class="nome">'+escapar(nomeCliente(o))+'</div><small>'+escapar(o.dia)+(servico?'<br>'+escapar(servico):'')+(tel?'<br>'+escapar(tel):'')+'</small></div>';
-    html+='<div class="hora-tag">'+escapar(o.hora)+'</div>';
-    html+='<div class="acoes">';
-    if(tel)html+='<a class="zap" target="_blank" href="https://wa.me/'+(tel.length<=11?'55':'')+tel+'"><i class="fab fa-whatsapp"></i></a>';
+    html+='<div class="cliente">';
+    html+='<div class="cliente-topo"><div class="nome">'+escapar(nomeBonito(o))+'</div><div class="hora-tag">'+escapar(o.hora)+'</div></div>';
+    if(servico)html+='<div class="servico">💅 '+escapar(servico)+'</div>';
+    if(tel)html+='<div class="telefone">'+escapar(telefoneBonito(o))+'</div>';
+    html+='<div class="botoes">';
+    if(tel)html+='<a class="zap-btn" target="_blank" href="'+linkWhatsApp(o)+'"><i class="fab fa-whatsapp"></i> Confirmar no WhatsApp</a>';
     html+='<button class="cancelar" onclick="cancelarAgendamento('+indice+',this)">Cancelar</button>';
     html+='</div></div>';
   });
