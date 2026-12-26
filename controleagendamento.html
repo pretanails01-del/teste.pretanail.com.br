@@ -37,7 +37,10 @@ h2{font-family:'Playfair Display',serif;color:var(--primary);text-align:center;f
 .cliente{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;margin-bottom:10px}
 .cliente .nome{font-weight:900;font-size:16px}.cliente small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
 .hora-tag{background:rgba(255,45,146,.14);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;font-weight:900;font-size:12px;padding:8px 12px;border-radius:50px;white-space:nowrap;text-align:center}
+.acoes{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
 .zap{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(135deg,#FF2D92,#C13584);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none}
+.cancelar{border:1px solid rgba(255,45,92,.6);background:rgba(255,45,92,.12);color:#FF8FA8;font-weight:900;font-size:12px;padding:9px 14px;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.cancelar:disabled{opacity:.5;cursor:wait}
 .vazio{text-align:center;color:var(--muted);font-weight:700;padding:36px 16px;background:var(--card);border:1px dashed var(--border);border-radius:18px;line-height:1.7}
 .linha-dia{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;font-weight:700;background:var(--card)}
 .linha-dia small{display:block;color:#999;margin-top:2px}
@@ -95,7 +98,7 @@ select{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,45,1
 </div>
 </div>
 <script>
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbypcwLeYIo3_sCEQXgx0HSv0DlebZScvZkB0fiEYqo7AVGTpYg4_RM4Z2_okra_Ew/exec";
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbxX7ltfZZlpP8nZ6YdmNuCWqKEg2_ROj_FxzV0lXuEACAM5QmuD6ct6x_CdhCB47ko/exec";
 const SENHA_PAINEL="72591324Beh@";
 const HORARIOS=["07:00 às 09:00","09:00 às 11:00","11:00 às 13:00","13:00 às 15:00","15:00 às 17:00"];
 const NOMES_DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
@@ -139,7 +142,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)pedirSenha()});
 async function carregar(){
   document.getElementById('listaClientes').innerHTML='<div class="vazio">Carregando clientes...</div>';
   try{
-    const r=await fetch(WEB_APP_URL+'?action=getHorarios&_='+Date.now());
+    const r=await fetch(WEB_APP_URL+'?action=getHorarios&senha='+encodeURIComponent(SENHA_PAINEL)+'&_='+Date.now());
     const res=await r.json();
     if(res.status!=='ok')throw new Error(res.msg);
     agendamentos=(res.agendamentos||[]).slice();
@@ -154,6 +157,35 @@ async function carregar(){
     montarStats();montarClientes();montarPainelDias();montarPainelHorarios();
   }catch(e){
     document.getElementById('listaClientes').innerHTML='<div class="vazio">Erro ao carregar.<br>Confere a internet e toca em Atualizar.</div>';
+  }
+}
+async function cancelarAgendamento(indice,btn){
+  const a=agendamentos[indice];
+  if(!a)return;
+  if(!confirm('Cancelar '+nomeCliente(a)+'\n'+a.dia+' às '+a.hora+'?\n\nIsso apaga da planilha e libera o horário.'))return;
+  btn.disabled=true;btn.textContent='Cancelando...';
+  try{
+    const r=await fetch(WEB_APP_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        action:'cancelarAgendamento',
+        senha:SENHA_PAINEL,
+        id:a.id||'',
+        nome:nomeCliente(a),
+        whatsapp:telefoneCliente(a),
+        dia:a.dia,
+        hora:a.hora
+      })
+    });
+    const j=await r.json();
+    if(j.status!=='ok')throw new Error(j.msg||'Não apagou.');
+    agendamentos.splice(indice,1);
+    montarStats();montarClientes();
+    alert('Cancelado. Horário liberado.');
+  }catch(e){
+    btn.disabled=false;btn.textContent='Cancelar';
+    alert('Não cancelou: '+e.message);
   }
 }
 function contarNoDia(n){
@@ -183,6 +215,7 @@ function montarClientes(){
   if(!lista.length){caixa.innerHTML='<div class="vazio">Nenhuma cliente aqui ainda.<br>Quando agendarem, aparece neste painel.</div>';return}
   let html='',grupoAtual='';
   lista.forEach(function(o){
+    const indice=agendamentos.indexOf(o);
     const d=dataDoAgendamento(o);
     let titulo=NOMES_DIAS[d.getDay()]+' • '+chaveData(d);
     if(d.getTime()===hoje.getTime())titulo='Hoje • '+titulo;
@@ -191,8 +224,10 @@ function montarClientes(){
     const tel=telefoneCliente(o),servico=servicoCliente(o);
     html+='<div class="cliente"><div><div class="nome">'+escapar(nomeCliente(o))+'</div><small>'+escapar(o.dia)+(servico?'<br>'+escapar(servico):'')+(tel?'<br>'+escapar(tel):'')+'</small></div>';
     html+='<div class="hora-tag">'+escapar(o.hora)+'</div>';
+    html+='<div class="acoes">';
     if(tel)html+='<a class="zap" target="_blank" href="https://wa.me/'+(tel.length<=11?'55':'')+tel+'"><i class="fab fa-whatsapp"></i></a>';
-    html+='</div>';
+    html+='<button class="cancelar" onclick="cancelarAgendamento('+indice+',this)">Cancelar</button>';
+    html+='</div></div>';
   });
   caixa.innerHTML=html;
 }
