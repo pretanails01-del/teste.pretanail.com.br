@@ -16,7 +16,7 @@ body{font-family:'Inter',sans-serif;background:radial-gradient(900px 500px at 50
 .topo{text-align:center;margin-bottom:36px}
 .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,45,146,.1);border:1px solid rgba(255,45,146,.45);color:#FF7AB8;padding:9px 18px;border-radius:50px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
 .selo i{width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 12px #2ECC71}
-.logo{width:140px;height:140px;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 40px rgba(255,45,146,.5);object-fit:cover;margin-bottom:25px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.logo{width:140px;height:140px;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 40px rgba(255,45,146,.5);object-fit:cover;margin-bottom:25px;cursor:pointer}
 h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,58px);color:var(--primary);font-weight:900}
 h1 span{color:#fff;font-weight:400}
 .sub{color:var(--muted);margin-top:12px;font-size:13px;letter-spacing:4px;font-weight:600;text-transform:uppercase}
@@ -36,6 +36,7 @@ h1 span{color:#fff;font-weight:400}
 .mes-btn.ativo small{color:#fff}
 .legenda{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:11px;font-weight:700;color:#aaa}
 .legenda i{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:-1px;margin-right:6px}
+.mes-titulo{font-family:'Playfair Display',serif;color:var(--primary);font-size:30px;font-weight:800;text-align:center;margin-bottom:8px;text-transform:capitalize}
 .mes-info{text-align:center;color:#aaa;font-size:13px;font-weight:700;margin-bottom:30px}
 .semana{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-bottom:50px}
 .dia{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px 18px}
@@ -60,12 +61,33 @@ h1 span{color:#fff;font-weight:400}
 .barra-confirmar p{text-align:center;font-weight:800;font-size:14px;margin-bottom:10px}
 .barra-confirmar p span{color:var(--primary)}
 .barra-confirmar .btn{width:100%;max-width:none;padding:17px}
-.whatsapp-float{position:fixed;bottom:80px;right:25px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.whatsapp-float{position:fixed;bottom:115px;right:25px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
 .whatsapp-btn{width:60px;height:60px;background:linear-gradient(135deg,#FF2D92,#C13584);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;box-shadow:0 8px 25px rgba(255,45,146,.5)}
 .whatsapp-text{font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:20px;text-align:center}
+.adm-fundo{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);z-index:20000;display:none;align-items:center;justify-content:center;padding:16px}
+.adm-fundo.show{display:flex}
+.adm{background:linear-gradient(160deg,#161616,#0c0c0c);border:1px solid rgba(255,45,146,.45);border-radius:26px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:30px 26px;color:#fff}
+.adm-logo{width:84px;height:84px;border-radius:50%;border:3px solid var(--primary);object-fit:cover;display:block;margin:0 auto 16px}
+.adm h3{font-family:'Playfair Display',serif;color:var(--primary);font-size:28px;text-align:center}
+.adm-sub{text-align:center;color:#bbb;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin:8px 0 24px}
+.adm label{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#FF7AB8}
+.adm input,.adm select{width:100%;padding:16px;margin:8px 0 14px;border-radius:14px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#fff;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;outline:none}
+.adm .btn{width:100%}
+.adm-erro{display:none;background:rgba(255,45,92,.14);border:1px solid rgba(255,45,92,.5);color:#FF8FA8;padding:12px;border-radius:12px;text-align:center;font-weight:700;font-size:13px;margin-bottom:14px}
+.adm-erro.show{display:block}
+.adm-abas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.adm-abas button{padding:14px;border-radius:50px;border:1px solid rgba(255,45,146,.4);background:#1A1A1A;color:#bbb;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
+.adm-abas button.ativa{background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;border-color:transparent}
+.adm-semana{width:100%;margin:16px 0 10px;padding:13px;border-radius:50px;border:1px dashed var(--primary);background:rgba(255,45,146,.07);color:#FF7AB8;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
+.adm-dia{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;font-weight:700}
+.adm-dia small{display:block;color:#999;margin-top:2px}
+.adm-dia button{border-radius:50px;padding:10px 16px;font-weight:900;cursor:pointer;background:#222;color:#fff;border:1px solid rgba(255,45,146,.4);font-family:'Inter',sans-serif}
+.adm-dia button.travado{background:linear-gradient(135deg,var(--primary),var(--dark))}
+.adm-fechar{width:100%;margin-top:16px;background:#1A1A1A;border:1px solid rgba(255,255,255,.15);color:#ccc;padding:16px;border-radius:50px;font-weight:900;cursor:pointer;font-family:'Inter',sans-serif}
+.adm-oculto{display:none}
 @media(max-width:768px){body{padding:46px 16px 130px}.semana{grid-template-columns:1fr}.infos{grid-template-columns:1fr}.btn{width:100%;max-width:420px}.mes-btn{flex:1;padding:13px 8px;font-size:13px}}
 </style>
-</head>    
+</head>
 <body>
 <div class="container">
 <div class="topo">
@@ -110,13 +132,12 @@ h1 span{color:#fff;font-weight:400}
 </div>
 </div>
 
+<div class="mes-titulo" id="mesTitulo" style="display:none"></div>
 <div class="mes-info" id="mesInfo" style="display:none"></div>
 <div class="semana" id="semanaContainer" style="display:none"></div>
 
-<div class="botoes-acao">
-<a href="index.html" class="btn btn-voltar">
-<i class="fas fa-arrow-left"></i> Voltar
-</a>
+<div class="botoes-acao" id="botoesAcao">
+<a href="index.html" class="btn btn-voltar"><i class="fas fa-arrow-left"></i> Voltar</a>
 <p class="obs">* Selecione um horário para continuar</p>
 </div>
 </div>
@@ -128,10 +149,203 @@ h1 span{color:#fff;font-weight:400}
 </a>
 </div>
 
+<div class="adm-fundo" id="loginFundo">
+<div class="adm">
+<img src="https://dl.dropboxusercontent.com/scl/fi/2adgfyuqpswr3czjicxcn/1783884486775_image_1783884486051.jpg?rlkey=96of3dejqt5w0b9m68tvo39mb&dl=1" class="adm-logo" alt="Preta Nails">
+<h3>Painel da Dona</h3>
+<div class="adm-sub">Preta Nails • Acesso restrito</div>
+<div class="adm-erro" id="loginErro">Senha incorreta. Tenta de novo.</div>
+<label for="loginSenha">Senha</label>
+<input type="password" id="loginSenha" placeholder="Digite sua senha" autocomplete="current-password">
+<button class="btn" id="loginEntrar">
+<i class="fas fa-lock-open"></i> Entrar no painel
+</button>
+<button class="adm-fechar" id="loginFechar">Cancelar</button>
+</div>
+</div>
+
+<div class="adm-fundo" id="painelFundo">
+<div class="adm">
+<h3>Travar agenda</h3>
+<div class="adm-sub">Próximos 60 dias</div>
+<div class="adm-abas">
+<button id="abaDias" class="ativa">Dias inteiros</button>
+<button id="abaHorarios">Horários</button>
+</div>
+<div id="blocoDias"><div id="painelLista"></div></div>
+<div id="blocoHorarios" class="adm-oculto">
+<label for="painelDiaHorario">Escolhe o dia</label>
+<select id="painelDiaHorario"></select>
+<div id="painelListaHorarios"></div>
+</div>
+<button class="adm-fechar" id="painelFechar">Fechar painel</button>
+</div>
+</div>
+
 <a href="https://wa.me/5511982311608?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Preta%20Nails%20e%20tenho%20d%C3%BAvidas.%20%F0%9F%92%96" target="_blank" rel="noopener" class="whatsapp-float">
 <div class="whatsapp-btn"><i class="fab fa-whatsapp"></i></div>
 <div class="whatsapp-text">Dúvidas?<br>Fale comigo</div>
 </a>
+<script>
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbypcwLeYIo3_sCEQXgx0HSv0DlebZScvZkB0fiEYqo7AVGTpYg4_RM4Z2_okra_Ew/exec";
+const SENHA_PAINEL="72591324Beh@";
+const HORARIOS=["07:00 às 09:00","09:00 às 11:00","11:00 às 13:00","13:00 às 15:00","15:00 às 17:00"];
+const NOMES_DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const TOTAL_DIAS=60;
+let agendamentos=[];
+let diasTravados=[];
+let horariosTravados=[];
+let mesSelecionado=null;
+let selecao=null;
+try{diasTravados=JSON.parse(localStorage.getItem('preta-dias-travados')||'[]')}catch(e){}
+try{horariosTravados=JSON.parse(localStorage.getItem('preta-horarios-travados')||'[]')}catch(e){}
+
+function limpar(t){
+  return String(t||'').trim().replace(/\s+/g,' ');
+}
+function chaveData(d){
+  const dia=String(d.getDate()).padStart(2,'0');
+  const mes=String(d.getMonth()+1).padStart(2,'0');
+  return dia+'/'+mes+'/'+d.getFullYear();
+}
+function chaveMes(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+function proximosDias(){
+  const agora=new Date();
+  const hoje=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate());
+  const dias=[];
+  for(let i=0;i<TOTAL_DIAS;i++){
+    dias.push(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i));
+  }
+  return dias;
+}
+function estaOcupado(dia,hora){
+  const achou=agendamentos.some(function(o){
+    return limpar(o.dia)===limpar(dia)&&limpar(o.hora)===limpar(hora);
+  });
+  return achou||horariosTravados.includes(dia+'|'+hora);
+}
+function horariosDoDia(data){
+  const agora=new Date();
+  const hoje=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate());
+  if(diasTravados.includes(chaveData(data)))return [];
+  return HORARIOS.filter(function(h){
+    if(data.getTime()!==hoje.getTime())return true;
+    return parseInt(h.slice(0,2),10)>agora.getHours();
+  });
+}
+function livresNoMes(mes){
+  let total=0;
+  proximosDias().forEach(function(d){
+    if(chaveMes(d)!==mes)return;
+    const completo=NOMES_DIAS[d.getDay()]+' - '+chaveData(d);
+    horariosDoDia(d).forEach(function(h){
+      if(!estaOcupado(completo,h))total++;
+    });
+  });
+  return total;
+}
+function montarMeses(){
+  const chaves=[];
+  const datas=[];
+  proximosDias().forEach(function(d){
+    const chave=chaveMes(d);
+    if(chaves.indexOf(chave)===-1){
+      chaves.push(chave);
+      datas.push(d);
+    }
+  });
+  if(!mesSelecionado)mesSelecionado=chaves[0];
+  const linha=document.getElementById('mesesLinha');
+  linha.innerHTML='';
+  chaves.forEach(function(chave,indice){
+    const dataDoMes=datas[indice];
+    const livres=livresNoMes(chave);
+    const botao=document.createElement('button');
+    botao.className='mes-btn'+(chave===mesSelecionado?' ativo':'');
+    botao.innerHTML=dataDoMes.toLocaleDateString('pt-BR',{month:'long'})
+      +'<small>'+dataDoMes.getFullYear()+' • '+livres+' horários livres</small>';
+    botao.onclick=function(){
+      mesSelecionado=chave;
+      selecao=null;
+      document.getElementById('barraConfirmar').classList.remove('show');
+      montarMeses();
+      gerarAgenda();
+    };
+    linha.appendChild(botao);
+  });
+}
+function gerarAgenda(){
+  const agora=new Date();
+  const hoje=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate());
+  const dias=proximosDias().filter(function(d){
+    return chaveMes(d)===mesSelecionado;
+  });
+  const caixa=document.getElementById('semanaContainer');
+  caixa.innerHTML='';
+  document.getElementById('mesTitulo').textContent=
+    dias[0].toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  document.getElementById('mesInfo').textContent=
+    livresNoMes(mesSelecionado)+' horários livres neste mês';
+
+  dias.forEach(function(data){
+    const nome=NOMES_DIAS[data.getDay()];
+    const fmt=chaveData(data);
+    const completo=nome+' - '+fmt;
+    const ehHoje=data.getTime()===hoje.getTime();
+    const div=document.createElement('div');
+    div.className='dia'+(ehHoje?' hoje':'');
+    let cabecalho='<h3>'+nome+'<br><span>'+fmt+'</span>';
+    if(ehHoje)cabecalho+='<br><span class="tag-hoje">HOJE</span>';
+    cabecalho+='</h3>';
+
+    if(diasTravados.includes(fmt)){
+      div.classList.add('fechado');
+      div.innerHTML=cabecalho+'<div class="fechado-txt">Fechado</div>';
+      caixa.appendChild(div);
+      return;
+    }
+    const lista=horariosDoDia(data);
+    if(lista.length===0){
+      div.classList.add('fechado');
+      div.innerHTML=cabecalho+'<div class="fechado-txt">Encerrado hoje</div>';
+      caixa.appendChild(div);
+      return;
+    }
+    let html=cabecalho;
+    lista.forEach(function(h){
+      const ocupado=estaOcupado(completo,h);
+      const selecionado=selecao&&selecao.dia===completo&&selecao.hora===h;
+      html+='<div class="horario'+(ocupado?' ocupado':'')
+        +(selecionado?' selecionado':'')
+        +'" data-dia="'+completo+'" data-hora="'+h+'">'+h+'</div>';
+    });
+    div.innerHTML=html;
+    caixa.appendChild(div);
+  });
+  ativarSelecao();
+}
+function ativarSelecao(){
+  document.querySelectorAll('.horario').forEach(function(h){
+    h.onclick=function(){
+      if(h.classList.contains('ocupado'))return;
+      selecao={};
+      selecao.dia=h.dataset.dia;
+      selecao.hora=h.dataset.hora;
+      document.querySelectorAll('.horario').forEach(function(x){
+        x.classList.remove('selecionado');
+      });
+      h.classList.add('selecionado');
+      document.getElementById('resumoSelecao').innerHTML=
+        'Você escolheu: <span>'+selecao.dia+'</span> • '+selecao.hora;
+      document.getElementById('btnFicha').href=
+        'fichadeassinatura.html?dia='+encodeURIComponent(selecao.dia)
+        +'&hora='+encodeURIComponent(selecao.hora);
+      document.getElementById('barraConfirmar').classList.add('show');
+    };
+  });
+}
 async function carregarOcupados(){
   const loading=document.getElementById('loading');
   loading.style.display='block';
@@ -159,6 +373,7 @@ async function carregarOcupados(){
     gerarAgenda();
     loading.style.display='none';
     document.getElementById('mesesBox').style.display='block';
+    document.getElementById('mesTitulo').style.display='block';
     document.getElementById('mesInfo').style.display='block';
     document.getElementById('semanaContainer').style.display='grid';
   }catch(e){
@@ -166,21 +381,176 @@ async function carregarOcupados(){
       +'<button class="btn" onclick="carregarOcupados()" style="margin-top:15px">Tentar de novo</button>';
   }
 }
+function enviarBloqueio(action,campo,lista){
+  const body={};
+  body.action=action;
+  body.senha=SENHA_PAINEL;
+  body[campo]=lista;
+  fetch(WEB_APP_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(body)
+  }).catch(function(){});
+}
+function salvarDias(){
+  localStorage.setItem('preta-dias-travados',JSON.stringify(diasTravados));
+  enviarBloqueio('bloquearDias','bloqueios',diasTravados);
+  montarMeses();
+  gerarAgenda();
+  montarPainelDias();
+}
+function salvarHorarios(){
+  localStorage.setItem('preta-horarios-travados',JSON.stringify(horariosTravados));
+  enviarBloqueio('bloquearHorarios','bloqueiosHorarios',horariosTravados);
+  montarMeses();
+  gerarAgenda();
+  montarPainelHorarios();
+}
+function travarSemana(base){
+  const deslocamento=(base.getDay()+6)%7;
+  const segunda=new Date(base.getFullYear(),base.getMonth(),base.getDate()-deslocamento);
+  for(let i=0;i<7;i++){
+    const fmt=chaveData(new Date(segunda.getFullYear(),segunda.getMonth(),segunda.getDate()+i));
+    if(!diasTravados.includes(fmt))diasTravados.push(fmt);
+  }
+  salvarDias();
+}
+function montarPainelDias(){
+  const lista=document.getElementById('painelLista');
+  lista.innerHTML='';
+  let semanaAtual='';
+  proximosDias().forEach(function(data){
+    const fmt=chaveData(data);
+    const deslocamento=(data.getDay()+6)%7;
+    const segunda=new Date(data.getFullYear(),data.getMonth(),data.getDate()-deslocamento);
+    const chaveSemana=chaveData(segunda);
+    if(chaveSemana!==semanaAtual){
+      semanaAtual=chaveSemana;
+      const botaoSemana=document.createElement('button');
+      botaoSemana.className='adm-semana';
+      botaoSemana.textContent='Travar semana de '+chaveSemana;
+      botaoSemana.onclick=function(){travarSemana(data)};
+      lista.appendChild(botaoSemana);
+    }
+    const travado=diasTravados.includes(fmt);
+    const linha=document.createElement('div');
+    linha.className='adm-dia';
+    linha.innerHTML='<div>'+NOMES_DIAS[data.getDay()]+'<small>'+fmt+'</small></div>';
+    const botao=document.createElement('button');
+    botao.textContent=travado?'Travado':'Travar';
+    if(travado)botao.className='travado';
+    botao.onclick=function(){
+      if(travado){
+        diasTravados=diasTravados.filter(function(d){return d!==fmt});
+      }else{
+        diasTravados=diasTravados.concat(fmt);
+      }
+      salvarDias();
+    };
+    linha.appendChild(botao);
+    lista.appendChild(linha);
+  });
+}
+function montarPainelHorarios(){
+  const select=document.getElementById('painelDiaHorario');
+  const atual=select.value;
+  select.innerHTML='';
+  proximosDias().forEach(function(data){
+    const opcao=document.createElement('option');
+    opcao.value=NOMES_DIAS[data.getDay()]+' - '+chaveData(data);
+    opcao.textContent=opcao.value;
+    select.appendChild(opcao);
+  });
+  if(atual)select.value=atual;
+  const lista=document.getElementById('painelListaHorarios');
+  lista.innerHTML='';
+  HORARIOS.forEach(function(hora){
+    const chave=select.value+'|'+hora;
+    const travado=horariosTravados.includes(chave);
+    const linha=document.createElement('div');
+    linha.className='adm-dia';
+    linha.innerHTML='<div>'+hora+'</div>';
+    const botao=document.createElement('button');
+    botao.textContent=travado?'Travado':'Travar';
+    if(travado)botao.className='travado';
+    botao.onclick=function(){
+      if(travado){
+        horariosTravados=horariosTravados.filter(function(x){return x!==chave});
+      }else{
+        horariosTravados=horariosTravados.concat(chave);
+      }
+      salvarHorarios();
+    };
+    linha.appendChild(botao);
+    lista.appendChild(linha);
+  });
+}
+document.getElementById('painelDiaHorario').addEventListener('change',montarPainelHorarios);
 
-/* FOTO SECRETA: 5 cliques joga pro painel de controle */
-let cliquesFoto=0;
-let timerFoto=null;
+const abaDias=document.getElementById('abaDias');
+const abaHorarios=document.getElementById('abaHorarios');
+abaDias.onclick=function(){
+  abaDias.classList.add('ativa');
+  abaHorarios.classList.remove('ativa');
+  document.getElementById('blocoDias').classList.remove('adm-oculto');
+  document.getElementById('blocoHorarios').classList.add('adm-oculto');
+};
+abaHorarios.onclick=function(){
+  abaHorarios.classList.add('ativa');
+  abaDias.classList.remove('ativa');
+  document.getElementById('blocoHorarios').classList.remove('adm-oculto');
+  document.getElementById('blocoDias').classList.add('adm-oculto');
+  montarPainelHorarios();
+};
+
+let cliques=0;
+let timerCliques=null;
 document.getElementById('logoPainel').addEventListener('click',function(){
-  cliquesFoto++;
-  clearTimeout(timerFoto);
-  timerFoto=setTimeout(function(){cliquesFoto=0},2500);
-  if(cliquesFoto>=5){
-    cliquesFoto=0;
-    window.location.href='controleagendamento.html';
+  cliques++;
+  clearTimeout(timerCliques);
+  timerCliques=setTimeout(function(){cliques=0},2500);
+  if(cliques>=5){
+    cliques=0;
+    document.getElementById('loginErro').classList.remove('show');
+    document.getElementById('loginSenha').value='';
+    document.getElementById('loginFundo').classList.add('show');
+    setTimeout(function(){
+      document.getElementById('loginSenha').focus();
+    },100);
   }
 });
-
+function tentarLogin(){
+  if(document.getElementById('loginSenha').value===SENHA_PAINEL){
+    document.getElementById('loginFundo').classList.remove('show');
+    montarPainelDias();
+    montarPainelHorarios();
+    document.getElementById('painelFundo').classList.add('show');
+  }else{
+    document.getElementById('loginErro').classList.add('show');
+    document.getElementById('loginSenha').select();
+  }
+}
+document.getElementById('loginEntrar').onclick=tentarLogin;
+document.getElementById('loginSenha').addEventListener('keydown',function(e){
+  if(e.key==='Enter')tentarLogin();
+});
+document.getElementById('loginFechar').onclick=function(){
+  document.getElementById('loginFundo').classList.remove('show');
+};
+document.getElementById('painelFechar').onclick=function(){
+  document.getElementById('painelFundo').classList.remove('show');
+};
+['loginFundo','painelFundo'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(e){
+    if(e.target===this)this.classList.remove('show');
+  });
+});
 window.addEventListener('load',carregarOcupados);
 </script>
 </body>
 </html>
+
+
+
+Manda em 4 partes
