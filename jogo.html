@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>Pinte minha Unha (jogo) | Preta Nails - Jardim Peri</title>
+<meta name="description" content="Jogue Pinte minha Unha da Preta Nails Jardim Peri. Teste francesinha, cores e formatos antes de agendar seu alongamento.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+h1{font-family:'Playfair Display',serif;font-size:34px;margin:14px 0 5px;text-align:center}
+h1 span{color:#ff2d92}
+p{color:#aaa;margin-bottom:18px;text-align:center;font-size:14px}
+.voltar{align-self:flex-start;color:#ff2d92;text-decoration:none;font-weight:700;font-size:13px}
+.game{background:#151515;border:1px solid rgba(193,53,132,.25);border-radius:24px;padding:20px;width:100%;max-width:540px;box-shadow:0 20px 50px rgba(255,45,146,.15)}
+canvas{display:block;margin:auto;border-radius:20px;touch-action:none;max-width:100%;cursor:crosshair}
+h3{margin:22px 0 10px;font-size:15px}
+.colors,.models,.shapes,.skins{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.color,.skin{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.color.active,.skin.active{border-color:#fff;transform:scale(1.15)}
+input[type=color]{width:42px;height:42px;border:none;border-radius:50%;background:none;cursor:pointer}
+button{background:linear-gradient(135deg,#ff2d92,#C13584);color:#fff;border:none;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+button.model,button.shape{background:#242424;border:1px solid #3a3a3a;font-weight:600}
+button.shape.active{background:#ff2d92;border-color:#ff2d92}
+button:active{transform:scale(.96)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:22px}
+.whats{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:999px;margin-top:14px}
+.rodape{font-size:11px;color:#777;margin-top:16px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<a class="voltar" href="javascript:history.back()"><i class="fas fa-arrow-left"></i> Voltar</a>
+<h1>Pinte minha <span>Unha</span> 💅🏾</h1>
+<p>Escolha o formato, a cor e o modelo.<br>Descubra sua próxima unha antes de agendar!</p>
 
+<div class="game">
+<canvas id="tela" width="360" height="440"></canvas>
+
+<h3>✋🏾 Tom de pele</h3>
+<div class="skins" id="peles"></div>
+
+<h3>💅🏾 Formato da unha</h3>
+<div class="shapes">
+<button class="shape active" onclick="mudarFormato('amendoada',this)">Amendoada</button>
+<button class="shape" onclick="mudarFormato('quadrada',this)">Quadrada</button>
+<button class="shape" onclick="mudarFormato('bailarina',this)">Bailarina</button>
+<button class="shape" onclick="mudarFormato('stiletto',this)">Stiletto</button>
+</div>
+
+<h3>🎨 Cor do esmalte</h3>
+<div class="colors" id="cores"></div>
+
+<h3>✨ Francesinhas e modelos</h3>
+<div class="models">
+<button class="model" onclick="francesinha()">🤍 Clássica</button>
+<button class="model" onclick="francesinha(cor)">💖 Colorida</button>
+<button class="model" onclick="diagonal()">↗ Diagonal</button>
+<button class="model" onclick="emV()">🔻 Em V</button>
+<button class="model" onclick="dupla()">〰 Dupla</button>
+<button class="model" onclick="invertida()">🌙 Invertida</button>
+<button class="model" onclick="babyBoomer()">☁️ Baby Boomer</button>
+<button class="model" onclick="degrade()">🌈 Degradê</button>
+<button class="model" onclick="glitter()">✨ Glitter</button>
+<button class="model" onclick="coracoes()">❤️ Corações</button>
+<button class="model" onclick="bolinhas()">⚪ Bolinhas</button>
+<button class="model" onclick="oncinha()">🐆 Oncinha</button>
+<button class="model" onclick="surpresa()">🎲 Surpresa</button>
+</div>
+
+<div class="controls">
+<label>Pincel <input type="range" id="tamanho" min="4" max="45" value="18"></label>
+<button style="background:#242424" onclick="desfazer()">↩ Desfazer</button>
+<button style="background:#242424" onclick="limpar()">Limpar</button>
+<button onclick="baixar()">Baixar Foto</button>
+</div>
+
+<a class="whats" target="_blank" href="https://wa.me/5511982311608?text=Ol%C3%A1%20Preta%20Nails%2C%20joguei%20Pinte%20minha%20Unha%20no%20site%20e%20quero%20essa%20unha!%20Vou%20te%20mandar%20a%20foto.">
+<i class="fab fa-whatsapp"></i> Quero essa unha!
+</a>
+<p class="rodape">PRETA NAILS • JARDIM PERI CEP 02632-090 • PRÓX. HORTO<br>Baixe a foto e mande no WhatsApp pra gente fazer igualzinha ♡</p>
+</div>
+
+<script>
+const canvas=document.getElementById('tela'),ctx=canvas.getContext('2d');
+let cor='#ff2d92',pele='#8d5524',formato='amendoada',pintando=false,historico=[];
+
+function caminhoUnha(){
+ ctx.beginPath();
+ if(formato==='quadrada'){
+  ctx.moveTo(95,430);ctx.lineTo(95,90);ctx.quadraticCurveTo(95,55,130,55);
+  ctx.lineTo(230,55);ctx.quadraticCurveTo(265,55,265,90);ctx.lineTo(265,430);
+ }else if(formato==='bailarina'){
+  ctx.moveTo(90,430);ctx.lineTo(115,80);ctx.quadraticCurveTo(118,55,145,55);
+  ctx.lineTo(215,55);ctx.quadraticCurveTo(242,55,245,80);ctx.lineTo(270,430);
+ }else if(formato==='stiletto'){
+  ctx.moveTo(90,430);ctx.lineTo(95,220);
+  ctx.bezierCurveTo(100,110,150,45,180,22);
+  ctx.bezierCurveTo(210,45,260,110,265,220);ctx.lineTo(270,430);
+ }else{
+  ctx.moveTo(90,430);ctx.lineTo(90,190);
+  ctx.bezierCurveTo(90,70,140,28,180,28);
+  ctx.bezierCurveTo(220,28,270,70,270,190);ctx.lineTo(270,430);
+ }
+ ctx.closePath();
+}
+function base(fundo='#ffe3ec'){
+ ctx.fillStyle=pele;ctx.fillRect(0,0,360,440);
+ caminhoUnha();ctx.fillStyle=fundo;ctx.fill();
+}
+function contorno(){caminhoUnha();ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.22)';ctx.stroke()}
+function desenharUnha(){base();contorno()}
+function salvar(){historico.push(canvas.toDataURL());if(historico.length>25)historico.shift()}
+function limpar(){salvar();desenharUnha()}
+function desfazer(){let i=new Image();i.src=historico.pop()||'';i.onload=()=>ctx.drawImage(i,0,0)}
+function baixar(){let a=document.createElement('a');a.download='pinte-minha-unha-pretanails.png';a.href=canvas.toDataURL();a.click()}
+function mudarFormato(f,btn){salvar();formato=f;document.querySelectorAll('.shape').forEach(x=>x.classList.remove('active'));btn.classList.add('active');desenharUnha()}
+function comClip(fn){salvar();base();ctx.save();caminhoUnha();ctx.clip();fn();ctx.restore();contorno()}
+
+function francesinha(c='#ffffff'){comClip(()=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(75,150);ctx.quadraticCurveTo(180,220,285,150);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
+function diagonal(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.moveTo(75,235);ctx.lineTo(285,65);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
+function emV(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.moveTo(75,75);ctx.lineTo(180,215);ctx.lineTo(285,75);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
+function dupla(){francesinha(cor);ctx.save();caminhoUnha();ctx.clip();ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(75,190);ctx.quadraticCurveTo(180,260,285,190);ctx.stroke();ctx.restore();contorno()}
+function invertida(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.arc(180,448,108,Math.PI,0);ctx.fill();ctx.fillStyle='#ffe3ec';ctx.beginPath();ctx.arc(180,448,80,Math.PI,0);ctx.fill()})}
+function babyBoomer(){comClip(()=>{let g=ctx.createLinearGradient(0,440,0,0);g.addColorStop(0,'#ffb6c9');g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(75,0,210,440)})}
+function degrade(){comClip(()=>{let g=ctx.createLinearGradient(0,440,0,0);g.addColorStop(0,cor);g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(75,0,210,440)})}
+function glitter(){comClip(()=>{ctx.fillStyle=cor;ctx.fillRect(75,0,210,440);for(let i=0;i<400;i++){ctx.fillStyle=['#fff','#ffd700','#c0c0c0'][i%3];ctx.beginPath();ctx.arc(85+Math.random()*190,Math.random()*440,Math.random()*3+1,0,7);ctx.fill()}})}
+function coracoes(){comClip(()=>{ctx.fillStyle=cor;ctx.font='42px Arial';[[112,125],[198,195],[122,305],[202,375]].forEach(p=>ctx.fillText('❤',p[0],p[1]))})}
+function bolinhas(){comClip(()=>{ctx.fillStyle=cor;for(let y=70;y<430;y+=55)for(let x=112;x<270;x+=50){ctx.beginPath();ctx.arc(x+(y%110?15:0),y,11,0,7);ctx.fill()}})}
+function oncinha(){comClip(()=>{ctx.fillStyle='#e8b06a';ctx.fillRect(75,0,210,440);for(let i=0;i<45;i++){let x=92+Math.random()*176,y=Math.random()*430;ctx.fillStyle='#8d5524';ctx.beginPath();ctx.ellipse(x,y,15,10,Math.random()*3,0,7);ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,16,Math.random()*3,Math.random()*3+3);ctx.stroke()}})}
+function surpresa(){[francesinha,diagonal,emV,dupla,invertida,babyBoomer,degrade,glitter,coracoes,bolinhas,oncinha][Math.floor(Math.random()*11)]()}
+
+['#f6d7b8','#e8b88a','#c68642','#8d5524','#5c3a21'].forEach((c,i)=>{
+ let d=document.createElement('div');d.className='skin'+(i===3?' active':'');d.style.background=c;
+ d.onclick=()=>{pele=c;document.querySelectorAll('.skin').forEach(x=>x.classList.remove('active'));d.classList.add('active');desenharUnha()};
+ document.getElementById('peles').appendChild(d);
+});
+['#ff2d92','#ff0000','#000000','#ffffff','#7b2ff7','#00bfff','#00c853','#ff9800','#ffd700','#ff8fab','#8d5524','#c0c0c0'].forEach((c,i)=>{
+ let d=document.createElement('div');d.className='color'+(i===0?' active':'');d.style.background=c;
+ d.onclick=()=>{cor=c;document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));d.classList.add('active')};
+ document.getElementById('cores').appendChild(d);
+});
+let picker=document.createElement('input');picker.type='color';picker.value=cor;
+picker.oninput=e=>cor=e.target.value;document.getElementById('cores').appendChild(picker);
+
+function pos(e){let r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(360/r.width),y:(t.clientY-r.top)*(440/r.height)}}
+function pintar(e){if(!pintando)return;let p=pos(e);ctx.save();caminhoUnha();ctx.clip();ctx.fillStyle=cor;ctx.beginPath();ctx.arc(p.x,p.y,document.getElementById('tamanho').value/2,0,7);ctx.fill();ctx.restore();contorno()}
+canvas.addEventListener('mousedown',e=>{salvar();pintando=true;pintar(e)});
+canvas.addEventListener('mousemove',pintar);
+window.addEventListener('mouseup',()=>pintando=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();salvar();pintando=true;pintar(e)});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();pintar(e)});
+canvas.addEventListener('touchend',()=>pintando=false);
+
+desenharUnha();
+</script>
+</body>
+</html>
