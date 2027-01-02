@@ -2,159 +2,262 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Pinte minha Unha (jogo) | Preta Nails - Jardim Peri</title>
-<meta name="description" content="Jogue Pinte minha Unha da Preta Nails Jardim Peri. Teste francesinha, cores e formatos antes de agendar seu alongamento.">
+<title>Pinte minha Unha (jogo) | Preta Nails</title>
+<meta name="description" content="Suba a foto da sua mão e teste cor, glitter e acabamento na sua unha de verdade antes de agendar na Preta Nails Jardim Peri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
-h1{font-family:'Playfair Display',serif;font-size:34px;margin:14px 0 5px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0a0a0a;color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:20px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(28px,8vw,38px);margin:14px 0 5px;text-align:center}
 h1 span{color:#ff2d92}
-p{color:#aaa;margin-bottom:18px;text-align:center;font-size:14px}
+p{color:#aaa;margin-bottom:18px;text-align:center;font-size:14px;line-height:1.5}
 .voltar{align-self:flex-start;color:#ff2d92;text-decoration:none;font-weight:700;font-size:13px}
-.game{background:#151515;border:1px solid rgba(193,53,132,.25);border-radius:24px;padding:20px;width:100%;max-width:540px;box-shadow:0 20px 50px rgba(255,45,146,.15)}
-canvas{display:block;margin:auto;border-radius:20px;touch-action:none;max-width:100%;cursor:crosshair}
+.game{background:#151515;border:1px solid rgba(193,53,132,.25);border-radius:24px;padding:18px;width:100%;max-width:540px;box-shadow:0 20px 50px rgba(255,45,146,.15)}
+.stage{position:relative;width:100%;aspect-ratio:4/5;background:#222;border-radius:20px;overflow:hidden;touch-action:none}
+.mundo{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.mundo canvas{position:absolute;inset:0;width:100%;height:100%}
+#pintura{mix-blend-mode:multiply;cursor:crosshair}
+.vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#aaa;text-align:center;padding:30px;line-height:1.5;z-index:2;pointer-events:none}
+.vazio i{font-size:52px;color:#ff2d92}
+.upload{display:block;text-align:center;background:linear-gradient(135deg,#ff2d92,#C13584);color:#fff;font-weight:800;padding:15px;border-radius:999px;margin-top:16px;cursor:pointer}
+input[type=file]{display:none}
 h3{margin:22px 0 10px;font-size:15px}
-.colors,.models,.shapes,.skins{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.color,.skin{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}
-.color.active,.skin.active{border-color:#fff;transform:scale(1.15)}
-input[type=color]{width:42px;height:42px;border:none;border-radius:50%;background:none;cursor:pointer}
+.colors,.finishes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.color{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.color.active{border-color:#fff;transform:scale(1.15)}
+input[type=color]{width:44px;height:44px;border:none;border-radius:50%;background:none;cursor:pointer}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:18px}
 button{background:linear-gradient(135deg,#ff2d92,#C13584);color:#fff;border:none;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
-button.model,button.shape{background:#242424;border:1px solid #3a3a3a;font-weight:600}
-button.shape.active{background:#ff2d92;border-color:#ff2d92}
-button:active{transform:scale(.96)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:22px}
-.whats{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:999px;margin-top:14px}
+button.sec{background:#242424;border:1px solid #3a3a3a}
+button.active{background:#ff2d92;border-color:#ff2d92}
+.whats{display:block;width:100%;text-align:center;background:#25D366;color:#fff;font-weight:800;padding:15px;border-radius:999px;margin-top:14px;font-size:15px}
+label{font-size:13px;color:#ccc;display:flex;align-items:center;gap:6px}
 .rodape{font-size:11px;color:#777;margin-top:16px;text-align:center;line-height:1.6}
+.dica{font-size:12px;color:#ff8ac0;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
 <a class="voltar" href="javascript:history.back()"><i class="fas fa-arrow-left"></i> Voltar</a>
 <h1>Pinte minha <span>Unha</span> 💅🏾</h1>
-<p>Escolha o formato, a cor e o modelo.<br>Descubra sua próxima unha antes de agendar!</p>
+<p>Suba a foto da sua mão e pinte sua unha de verdade<br>antes de agendar!</p>
 
 <div class="game">
-<canvas id="tela" width="360" height="440"></canvas>
-
-<h3>✋🏾 Tom de pele</h3>
-<div class="skins" id="peles"></div>
-
-<h3>💅🏾 Formato da unha</h3>
-<div class="shapes">
-<button class="shape active" onclick="mudarFormato('amendoada',this)">Amendoada</button>
-<button class="shape" onclick="mudarFormato('quadrada',this)">Quadrada</button>
-<button class="shape" onclick="mudarFormato('bailarina',this)">Bailarina</button>
-<button class="shape" onclick="mudarFormato('stiletto',this)">Stiletto</button>
+<div class="stage" id="stage">
+<div class="mundo" id="mundo">
+<canvas id="foto" width="720" height="900"></canvas>
+<canvas id="pintura" width="720" height="900"></canvas>
 </div>
+<div class="vazio" id="vazio">
+<i class="fas fa-camera"></i>
+<b>1. Tire uma foto da sua mão</b>
+<span>De cima, com boa luz, igual foto de unha do Instagram.<br>Depois passe o dedo pintando cada unha.<br>Use dois dedos pra dar zoom.</span>
+</div>
+</div>
+<p class="dica" id="dicaZoom" hidden>🤏 Dois dedos: zoom e mover a foto</p>
+
+<label class="upload" for="arquivo"><i class="fas fa-camera"></i> Subir foto da minha mão</label>
+<input type="file" id="arquivo" accept="image/*">
 
 <h3>🎨 Cor do esmalte</h3>
 <div class="colors" id="cores"></div>
 
-<h3>✨ Francesinhas e modelos</h3>
-<div class="models">
-<button class="model" onclick="francesinha()">🤍 Clássica</button>
-<button class="model" onclick="francesinha(cor)">💖 Colorida</button>
-<button class="model" onclick="diagonal()">↗ Diagonal</button>
-<button class="model" onclick="emV()">🔻 Em V</button>
-<button class="model" onclick="dupla()">〰 Dupla</button>
-<button class="model" onclick="invertida()">🌙 Invertida</button>
-<button class="model" onclick="babyBoomer()">☁️ Baby Boomer</button>
-<button class="model" onclick="degrade()">🌈 Degradê</button>
-<button class="model" onclick="glitter()">✨ Glitter</button>
-<button class="model" onclick="coracoes()">❤️ Corações</button>
-<button class="model" onclick="bolinhas()">⚪ Bolinhas</button>
-<button class="model" onclick="oncinha()">🐆 Oncinha</button>
-<button class="model" onclick="surpresa()">🎲 Surpresa</button>
+<h3>✨ Acabamento</h3>
+<div class="finishes">
+<button class="sec finish active" data-blend="multiply" data-tipo="cremoso">Cremoso</button>
+<button class="sec finish" data-blend="multiply" data-tipo="glitter">✨ Glitter</button>
+<button class="sec finish" data-blend="soft-light" data-tipo="fosco">Fosco</button>
+<button class="sec finish" data-blend="overlay" data-tipo="cromado">Cromado</button>
 </div>
 
 <div class="controls">
-<label>Pincel <input type="range" id="tamanho" min="4" max="45" value="18"></label>
-<button style="background:#242424" onclick="desfazer()">↩ Desfazer</button>
-<button style="background:#242424" onclick="limpar()">Limpar</button>
-<button onclick="baixar()">Baixar Foto</button>
+<label>Pincel <input type="range" id="tamanho" min="8" max="90" value="38"></label>
+<label>Força <input type="range" id="forca" min="20" max="100" value="80"></label>
+</div>
+<div class="controls">
+<button class="sec active" id="btnPintar">💅🏾 Pintar</button>
+<button class="sec" id="btnApagar">🧽 Apagar</button>
+<button class="sec" id="btnDesfazer">↩ Desfazer</button>
+<button class="sec" id="btnLimpar">Limpar</button>
+<button id="btnBaixar">Baixar Foto</button>
 </div>
 
-<a class="whats" target="_blank" href="https://wa.me/5511982311608?text=Ol%C3%A1%20Preta%20Nails%2C%20joguei%20Pinte%20minha%20Unha%20no%20site%20e%20quero%20essa%20unha!%20Vou%20te%20mandar%20a%20foto.">
-<i class="fab fa-whatsapp"></i> Quero essa unha!
-</a>
-<p class="rodape">PRETA NAILS • JARDIM PERI CEP 02632-090 • PRÓX. HORTO<br>Baixe a foto e mande no WhatsApp pra gente fazer igualzinha ♡</p>
+<button class="whats" id="btnWhats"><i class="fab fa-whatsapp"></i> Quero essa unha!</button>
+<p class="rodape">PRETA NAILS • JARDIM PERI CEP 02632-090 • PRÓX. HORTO<br>Sua foto fica só no seu celular, não é enviada pra ninguém ♡</p>
 </div>
 
-<script>
-const canvas=document.getElementById('tela'),ctx=canvas.getContext('2d');
-let cor='#ff2d92',pele='#8d5524',formato='amendoada',pintando=false,historico=[];
+<script type="module">
+const $=id=>document.getElementById(id);
+const foto=$('foto'),pintura=$('pintura'),stage=$('stage'),mundo=$('mundo');
+const fctx=foto.getContext('2d'),pctx=pintura.getContext('2d',{willReadFrequently:true});
+let cor='#ff2d92',tipo='cremoso',blend='multiply';
+let apagando=false,temFoto=false,ultimo=null;
+let historico=[];
+let escala=1,tx=0,ty=0;
+const ponteiros=new Map();
+let pincaInicial=null;
 
-function caminhoUnha(){
- ctx.beginPath();
- if(formato==='quadrada'){
-  ctx.moveTo(95,430);ctx.lineTo(95,90);ctx.quadraticCurveTo(95,55,130,55);
-  ctx.lineTo(230,55);ctx.quadraticCurveTo(265,55,265,90);ctx.lineTo(265,430);
- }else if(formato==='bailarina'){
-  ctx.moveTo(90,430);ctx.lineTo(115,80);ctx.quadraticCurveTo(118,55,145,55);
-  ctx.lineTo(215,55);ctx.quadraticCurveTo(242,55,245,80);ctx.lineTo(270,430);
- }else if(formato==='stiletto'){
-  ctx.moveTo(90,430);ctx.lineTo(95,220);
-  ctx.bezierCurveTo(100,110,150,45,180,22);
-  ctx.bezierCurveTo(210,45,260,110,265,220);ctx.lineTo(270,430);
- }else{
-  ctx.moveTo(90,430);ctx.lineTo(90,190);
-  ctx.bezierCurveTo(90,70,140,28,180,28);
-  ctx.bezierCurveTo(220,28,270,70,270,190);ctx.lineTo(270,430);
- }
- ctx.closePath();
+function aplicarZoom(){
+ escala=Math.min(4,Math.max(1,escala));
+ const r=stage.getBoundingClientRect();
+ tx=Math.min(0,Math.max(r.width*(1-escala),tx));
+ ty=Math.min(0,Math.max(r.height*(1-escala),ty));
+ mundo.style.transform=`translate(${tx}px,${ty}px) scale(${escala})`;
 }
-function base(fundo='#ffe3ec'){
- ctx.fillStyle=pele;ctx.fillRect(0,0,360,440);
- caminhoUnha();ctx.fillStyle=fundo;ctx.fill();
-}
-function contorno(){caminhoUnha();ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.22)';ctx.stroke()}
-function desenharUnha(){base();contorno()}
-function salvar(){historico.push(canvas.toDataURL());if(historico.length>25)historico.shift()}
-function limpar(){salvar();desenharUnha()}
-function desfazer(){let i=new Image();i.src=historico.pop()||'';i.onload=()=>ctx.drawImage(i,0,0)}
-function baixar(){let a=document.createElement('a');a.download='pinte-minha-unha-pretanails.png';a.href=canvas.toDataURL();a.click()}
-function mudarFormato(f,btn){salvar();formato=f;document.querySelectorAll('.shape').forEach(x=>x.classList.remove('active'));btn.classList.add('active');desenharUnha()}
-function comClip(fn){salvar();base();ctx.save();caminhoUnha();ctx.clip();fn();ctx.restore();contorno()}
 
-function francesinha(c='#ffffff'){comClip(()=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(75,150);ctx.quadraticCurveTo(180,220,285,150);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
-function diagonal(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.moveTo(75,235);ctx.lineTo(285,65);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
-function emV(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.moveTo(75,75);ctx.lineTo(180,215);ctx.lineTo(285,75);ctx.lineTo(285,0);ctx.lineTo(75,0);ctx.fill()})}
-function dupla(){francesinha(cor);ctx.save();caminhoUnha();ctx.clip();ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(75,190);ctx.quadraticCurveTo(180,260,285,190);ctx.stroke();ctx.restore();contorno()}
-function invertida(){comClip(()=>{ctx.fillStyle=cor;ctx.beginPath();ctx.arc(180,448,108,Math.PI,0);ctx.fill();ctx.fillStyle='#ffe3ec';ctx.beginPath();ctx.arc(180,448,80,Math.PI,0);ctx.fill()})}
-function babyBoomer(){comClip(()=>{let g=ctx.createLinearGradient(0,440,0,0);g.addColorStop(0,'#ffb6c9');g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(75,0,210,440)})}
-function degrade(){comClip(()=>{let g=ctx.createLinearGradient(0,440,0,0);g.addColorStop(0,cor);g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(75,0,210,440)})}
-function glitter(){comClip(()=>{ctx.fillStyle=cor;ctx.fillRect(75,0,210,440);for(let i=0;i<400;i++){ctx.fillStyle=['#fff','#ffd700','#c0c0c0'][i%3];ctx.beginPath();ctx.arc(85+Math.random()*190,Math.random()*440,Math.random()*3+1,0,7);ctx.fill()}})}
-function coracoes(){comClip(()=>{ctx.fillStyle=cor;ctx.font='42px Arial';[[112,125],[198,195],[122,305],[202,375]].forEach(p=>ctx.fillText('❤',p[0],p[1]))})}
-function bolinhas(){comClip(()=>{ctx.fillStyle=cor;for(let y=70;y<430;y+=55)for(let x=112;x<270;x+=50){ctx.beginPath();ctx.arc(x+(y%110?15:0),y,11,0,7);ctx.fill()}})}
-function oncinha(){comClip(()=>{ctx.fillStyle='#e8b06a';ctx.fillRect(75,0,210,440);for(let i=0;i<45;i++){let x=92+Math.random()*176,y=Math.random()*430;ctx.fillStyle='#8d5524';ctx.beginPath();ctx.ellipse(x,y,15,10,Math.random()*3,0,7);ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,16,Math.random()*3,Math.random()*3+3);ctx.stroke()}})}
-function surpresa(){[francesinha,diagonal,emV,dupla,invertida,babyBoomer,degrade,glitter,coracoes,bolinhas,oncinha][Math.floor(Math.random()*11)]()}
-
-['#f6d7b8','#e8b88a','#c68642','#8d5524','#5c3a21'].forEach((c,i)=>{
- let d=document.createElement('div');d.className='skin'+(i===3?' active':'');d.style.background=c;
- d.onclick=()=>{pele=c;document.querySelectorAll('.skin').forEach(x=>x.classList.remove('active'));d.classList.add('active');desenharUnha()};
- document.getElementById('peles').appendChild(d);
+$('arquivo').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const img=await createImageBitmap(file);
+ const s=Math.max(720/img.width,900/img.height);
+ fctx.clearRect(0,0,720,900);
+ fctx.drawImage(img,(720-img.width*s)/2,(900-img.height*s)/2,img.width*s,img.height*s);
+ pctx.clearRect(0,0,720,900);historico=[];temFoto=true;
+ escala=1;tx=0;ty=0;aplicarZoom();
+ $('vazio').style.display='none';$('dicaZoom').hidden=false;
+ navigator.vibrate?.(30);
 });
+
+async function salvar(){
+ historico.push(await createImageBitmap(pintura));
+ if(historico.length>25)historico.shift();
+}
+$('btnLimpar').onclick=async()=>{await salvar();pctx.clearRect(0,0,720,900)};
+$('btnDesfazer').onclick=()=>{
+ const anterior=historico.pop();
+ pctx.clearRect(0,0,720,900);
+ if(anterior)pctx.drawImage(anterior,0,0);
+};
+function modo(apagar){
+ apagando=apagar;
+ $('btnPintar').classList.toggle('active',!apagar);
+ $('btnApagar').classList.toggle('active',apagar);
+}
+$('btnPintar').onclick=()=>modo(false);
+$('btnApagar').onclick=()=>modo(true);
+
+document.querySelectorAll('.finish').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.finish').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');tipo=b.dataset.tipo;blend=b.dataset.blend;
+ pintura.style.mixBlendMode=blend;modo(false);
+});
+
 ['#ff2d92','#ff0000','#000000','#ffffff','#7b2ff7','#00bfff','#00c853','#ff9800','#ffd700','#ff8fab','#8d5524','#c0c0c0'].forEach((c,i)=>{
- let d=document.createElement('div');d.className='color'+(i===0?' active':'');d.style.background=c;
- d.onclick=()=>{cor=c;document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));d.classList.add('active')};
- document.getElementById('cores').appendChild(d);
+ const d=document.createElement('div');
+ d.className='color'+(i===0?' active':'');d.style.background=c;
+ d.onclick=()=>{cor=c;modo(false);document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));d.classList.add('active')};
+ $('cores').appendChild(d);
 });
-let picker=document.createElement('input');picker.type='color';picker.value=cor;
-picker.oninput=e=>cor=e.target.value;document.getElementById('cores').appendChild(picker);
+const picker=document.createElement('input');
+picker.type='color';picker.value=cor;
+picker.oninput=e=>{cor=e.target.value;modo(false)};
+$('cores').appendChild(picker);
 
-function pos(e){let r=canvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(360/r.width),y:(t.clientY-r.top)*(440/r.height)}}
-function pintar(e){if(!pintando)return;let p=pos(e);ctx.save();caminhoUnha();ctx.clip();ctx.fillStyle=cor;ctx.beginPath();ctx.arc(p.x,p.y,document.getElementById('tamanho').value/2,0,7);ctx.fill();ctx.restore();contorno()}
-canvas.addEventListener('mousedown',e=>{salvar();pintando=true;pintar(e)});
-canvas.addEventListener('mousemove',pintar);
-window.addEventListener('mouseup',()=>pintando=false);
-canvas.addEventListener('touchstart',e=>{e.preventDefault();salvar();pintando=true;pintar(e)});
-canvas.addEventListener('touchmove',e=>{e.preventDefault();pintar(e)});
-canvas.addEventListener('touchend',()=>pintando=false);
+function posicao(e){
+ const r=stage.getBoundingClientRect();
+ return{
+  x:((e.clientX-r.left-tx)/escala)*(720/r.width),
+  y:((e.clientY-r.top-ty)/escala)*(900/r.height)
+ };
+}
+function ponto(p,pressao=0.5){
+ const raio=($('tamanho').value/2)*(0.65+pressao*0.7);
+ if(apagando){
+  pctx.globalCompositeOperation='destination-out';
+  pctx.beginPath();pctx.arc(p.x,p.y,raio,0,7);pctx.fill();
+  pctx.globalCompositeOperation='source-over';return;
+ }
+ const forca=$('forca').value/100;
+ const g=pctx.createRadialGradient(p.x,p.y,0,p.x,p.y,raio);
+ g.addColorStop(0,cor);g.addColorStop(.75,cor);g.addColorStop(1,'rgba(0,0,0,0)');
+ pctx.globalAlpha=forca;pctx.fillStyle=g;
+ pctx.beginPath();pctx.arc(p.x,p.y,raio,0,7);pctx.fill();
+ pctx.globalAlpha=1;
+ if(tipo==='glitter'){
+  for(let i=0;i<14;i++){
+   const a=Math.random()*7,d=Math.random()*raio;
+   pctx.fillStyle=['#ffffff','#ffd700','#c0c0c0'][i%3];
+   pctx.beginPath();
+   pctx.arc(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,Math.random()*2.4+0.8,0,7);
+   pctx.fill();
+  }
+ }
+}
+function traco(e){
+ const eventos=e.getCoalescedEvents?.()||[e];
+ for(const ev of eventos){
+  const p=posicao(ev);
+  if(ultimo){
+   const dist=Math.hypot(p.x-ultimo.x,p.y-ultimo.y);
+   const passos=Math.max(1,Math.floor(dist/4));
+   for(let i=1;i<=passos;i++){
+    ponto({x:ultimo.x+(p.x-ultimo.x)*i/passos,y:ultimo.y+(p.y-ultimo.y)*i/passos},ev.pressure||0.5);
+   }
+  }else ponto(p,ev.pressure||0.5);
+  ultimo=p;
+ }
+}
 
-desenharUnha();
+stage.addEventListener('pointerdown',async e=>{
+ if(!temFoto)return;
+ stage.setPointerCapture(e.pointerId);
+ ponteiros.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ponteiros.size===2){
+  const [a,b]=[...ponteiros.values()];
+  pincaInicial={dist:Math.hypot(a.x-b.x,a.y-b.y),escala,tx,ty,
+   cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
+  ultimo=null;return;
+ }
+ await salvar();ultimo=null;traco(e);
+});
+stage.addEventListener('pointermove',e=>{
+ if(!ponteiros.has(e.pointerId))return;
+ ponteiros.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ponteiros.size===2&&pincaInicial){
+  const [a,b]=[...ponteiros.values()];
+  const dist=Math.hypot(a.x-b.x,a.y-b.y);
+  escala=pincaInicial.escala*(dist/pincaInicial.dist);
+  tx=pincaInicial.tx+((a.x+b.x)/2-pincaInicial.cx);
+  ty=pincaInicial.ty+((a.y+b.y)/2-pincaInicial.cy);
+  aplicarZoom();return;
+ }
+ if(ponteiros.size===1)traco(e);
+});
+const soltar=e=>{ponteiros.delete(e.pointerId);ultimo=null;if(ponteiros.size<2)pincaInicial=null};
+stage.addEventListener('pointerup',soltar);
+stage.addEventListener('pointercancel',soltar);
+
+async function gerarFoto(){
+ const saida=document.createElement('canvas');
+ saida.width=720;saida.height=900;
+ const s=saida.getContext('2d');
+ s.drawImage(foto,0,0);
+ s.globalCompositeOperation=blend;
+ s.drawImage(pintura,0,0);
+ return new Promise(r=>saida.toBlob(r,'image/png'));
+}
+$('btnBaixar').onclick=async()=>{
+ if(!temFoto)return alert('Suba a foto da sua mão primeiro 💅🏾');
+ const blob=await gerarFoto();
+ const a=document.createElement('a');
+ a.download='pinte-minha-unha-pretanails.png';
+ a.href=URL.createObjectURL(blob);a.click();
+ URL.revokeObjectURL(a.href);
+};
+$('btnWhats').onclick=async()=>{
+ if(!temFoto)return alert('Suba a foto da sua mão primeiro 💅🏾');
+ const blob=await gerarFoto();
+ const arquivo=new File([blob],'minha-unha-pretanails.png',{type:'image/png'});
+ const texto='Olá Preta Nails, joguei Pinte minha Unha no site e quero essa unha! 💅🏾';
+ if(navigator.canShare?.({files:[arquivo]})){
+  await navigator.share({files:[arquivo],text:texto,title:'Pinte minha Unha'});
+ }else{
+  $('btnBaixar').click();
+  window.open('https://wa.me/5511982311608?text='+encodeURIComponent(texto+' Vou te mandar a foto que baixei.'),'_blank');
+ }
+};
 </script>
 </body>
 </html>
